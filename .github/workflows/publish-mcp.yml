@@ -30,7 +30,15 @@ jobs:
         run: |
           name=$(node -p "require('./package.json').name")
           version=$(node -p "require('./package.json').version")
-          test "$(npm view "$name@$version" version --registry=https://registry.npmjs.org/)" = "$version"
+          for attempt in $(seq 1 20); do
+            if [ "$(npm view "$name@$version" version --registry=https://registry.npmjs.org/ 2>/dev/null)" = "$version" ]; then
+              exit 0
+            fi
+            echo "Waiting for npm to finish processing $name@$version ($attempt/20)."
+            sleep 15
+          done
+          echo "The npm release is not publicly available yet." >&2
+          exit 1
       - name: Install pinned MCP publisher
         env:
           PUBLISHER_VERSION: v1.8.21
