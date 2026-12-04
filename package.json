@@ -1,17 +1,31 @@
 {
-  "name": "jobicy-remote-jobs-mcp-server",
-  "version": "2.0.0",
-  "private": true,
+  "name": "@jobicy/mcp",
+  "version": "2.1.0",
+  "description": "Official Jobicy MCP bridge: remote jobs, published pay, comparisons, companies and career guides.",
+  "mcpName": "io.github.Jobicy/remote-jobs",
+  "license": "MIT",
+  "author": "Jobicy (https://jobicy.com)",
+  "homepage": "https://jobicy.com/agents",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Jobicy/remote-jobs-mcp-server.git"
+  },
+  "bugs": { "url": "https://github.com/Jobicy/remote-jobs-mcp-server/issues" },
+  "keywords": ["mcp", "model-context-protocol", "jobicy", "remote-jobs", "job-search", "careers", "stdio"],
+  "bin": { "jobicy-mcp": "server.js" },
+  "files": ["server.js", "server.json", "README.md", "LICENSE", "SECURITY.md"],
+  "publishConfig": { "access": "public", "registry": "https://registry.npmjs.org/" },
   "type": "module",
   "engines": {
-    "node": ">=20"
+    "node": ">=20.12.0"
   },
   "scripts": {
     "start": "node server.js",
     "test": "node --test",
-    "check": "node --check server.js"
+    "check": "node --check server.js",
+    "smoke": "node scripts/smoke.mjs"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.0.0"
+    "@modelcontextprotocol/sdk": "1.31.0"
   }
 }

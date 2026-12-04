@@ -1,0 +1,23 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Jobicy/remote-jobs",
+  "title": "Jobicy Remote Jobs",
+  "description": "Search remote jobs, compare vacancies, check published pay, and explore companies and careers.",
+  "version": "2.1.0",
+  "websiteUrl": "https://jobicy.com/agents",
+  "repository": {
+    "url": "https://github.com/Jobicy/remote-jobs-mcp-server",
+    "source": "github"
+  },
+  "remotes": [
+    { "type": "streamable-http", "url": "https://jobicy.com/mcp" }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@jobicy/mcp",
+      "version": "2.1.0",
+      "transport": { "type": "stdio" }
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+name: Publish MCP Registry
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [server.json]
+
+concurrency:
+  group: mcp-registry-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+      - name: Check and test the bridge
+        run: npm run check && npm test
+      - name: Verify the npm release exists
+        run: |
+          name=$(node -p "require('./package.json').name")
+          version=$(node -p "require('./package.json').version")
+          test "$(npm view "$name@$version" version --registry=https://registry.npmjs.org/)" = "$version"
+      - name: Install pinned MCP publisher
+        env:
+          PUBLISHER_VERSION: v1.8.21
+          PUBLISHER_SHA256: ca2e5b24e8fc2718be4bb58ab086b39b7d60c79840c24b2057bc3f36d6ab2a59
+        run: |
+          curl --fail --location --silent --show-error "https://github.com/modelcontextprotocol/registry/releases/download/${PUBLISHER_VERSION}/mcp-publisher_linux_amd64.tar.gz" --output publisher.tar.gz
+          echo "${PUBLISHER_SHA256}  publisher.tar.gz" | sha256sum --check -
+          tar xzf publisher.tar.gz mcp-publisher
+      - name: Validate registry metadata
+        run: ./mcp-publisher validate server.json
+      - name: Authenticate from this repository
+        run: ./mcp-publisher login github-oidc
+      - name: Publish both connection methods
+        run: ./mcp-publisher publish
