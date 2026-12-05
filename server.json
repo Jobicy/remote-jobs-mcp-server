@@ -3,8 +3,15 @@
   "name": "io.github.Jobicy/remote-jobs",
   "title": "Jobicy Remote Jobs",
   "description": "Search remote jobs, compare vacancies, check published pay, and explore companies and careers.",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "websiteUrl": "https://jobicy.com/agents",
+  "icons": [
+    {
+      "src": "https://jobicy.com/data/face/i/512h.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    }
+  ],
   "repository": {
     "url": "https://github.com/Jobicy/remote-jobs-mcp-server",
     "source": "github"
