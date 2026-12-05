@@ -139,6 +139,8 @@ Run `npm run smoke` separately for live checks of search, full jobs, partial bat
 
 The [registry manifest](server.json) describes both the hosted endpoint and npm STDIO package. The repository's **Publish MCP Registry** workflow publishes it after the referenced npm version is available.
 
+See [Publishing a release](https://github.com/Jobicy/remote-jobs-mcp-server/blob/main/PUBLISHING.md) for release commands and public metadata checks.
+
 ## License
 
 [MIT](LICENSE), copyright Jobicy.
