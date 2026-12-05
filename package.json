@@ -1,10 +1,14 @@
 {
   "name": "@jobicy/mcp",
-  "version": "2.1.0",
+  "version": "2.3.0",
   "description": "Official Jobicy MCP bridge: remote jobs, published pay, comparisons, companies and career guides.",
   "mcpName": "io.github.Jobicy/remote-jobs",
   "license": "MIT",
-  "author": "Jobicy (https://jobicy.com)",
+  "author": {
+    "name": "Jobicy",
+    "email": "hi@jobicy.com",
+    "url": "https://jobicy.com"
+  },
   "homepage": "https://jobicy.com/agents",
   "repository": {
     "type": "git",

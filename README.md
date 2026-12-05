@@ -25,7 +25,7 @@ For clients that use an `mcpServers` configuration:
   "mcpServers": {
     "jobicy": {
       "command": "npx",
-      "args": ["-y", "@jobicy/mcp@2.1.0"]
+      "args": ["-y", "@jobicy/mcp@2.3.0"]
     }
   }
 }
@@ -39,7 +39,7 @@ For an editor-managed VS Code `.vscode/mcp.json`:
     "jobicy": {
       "type": "stdio",
       "command": "npx",
-      "args": ["-y", "@jobicy/mcp@2.1.0"]
+      "args": ["-y", "@jobicy/mcp@2.3.0"]
     }
   }
 }
@@ -52,8 +52,8 @@ The pinned version makes setup reproducible. Replace the version when you choose
 To inspect the command without connecting:
 
 ```bash
-npx -y @jobicy/mcp@2.1.0 --help
-npx -y @jobicy/mcp@2.1.0 --version
+npx -y @jobicy/mcp@2.3.0 --help
+npx -y @jobicy/mcp@2.3.0 --version
 ```
 
 Running the command without options waits for an MCP client. It is not an interactive job-search terminal.
@@ -115,7 +115,7 @@ The bridge forwards public MCP resources and resource templates, including:
 - `jobicy://taxonomies/job_types`
 - `jobicy://taxonomies/job_levels`
 
-The hosted server determines available tools and resources dynamically. The npm bridge and hosted service have independent version numbers.
+The hosted server determines available tools and resources dynamically. This release aligns the npm bridge and MCP Registry version with hosted service version 2.3.0.
 
 ## Access and troubleshooting
 
