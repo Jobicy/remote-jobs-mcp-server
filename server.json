@@ -3,7 +3,7 @@
   "name": "io.github.Jobicy/remote-jobs",
   "title": "Jobicy Remote Jobs",
   "description": "Search remote jobs, compare vacancies, check published pay, and explore companies and careers.",
-  "version": "2.3.0",
+  "version": "2.3.1",
   "websiteUrl": "https://jobicy.com/agents",
   "icons": [
     {
@@ -23,7 +23,7 @@
     {
       "registryType": "npm",
       "identifier": "@jobicy/mcp",
-      "version": "2.3.0",
+      "version": "2.3.1",
       "transport": { "type": "stdio" }
     }
   ]
